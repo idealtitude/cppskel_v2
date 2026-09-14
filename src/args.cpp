@@ -3,7 +3,7 @@
 Args::Args(std::unique_ptr<std::vector<std::string_view>> args):
 	status(), _args(std::move(args))
 {
-	if (parse_args())
+	if (!parse_args())
 	{
 		status.update_status(true, "can not parse arguments", Level::ERROR);
 	}
