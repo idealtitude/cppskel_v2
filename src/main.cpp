@@ -1,13 +1,47 @@
 #include <iostream>
+#include <memory>
+#include <print>
+#include <string_view>
+#include <vector>
 
-#include "args.h"
+#include "args.hpp"
+#include "init.hpp"
+#include "logger.hpp"
+#include "status.hpp"
 
 int main(int argc, char **argv)
 {
 	auto pargs = std::make_unique<std::vector<std::string_view>>(argv + 1, argv + argc);
 	Args arguments(std::move(pargs));
 
-	std::cout << arguments.status << '\n';
+	if (arguments.status.check_status_error())
+	{
+		Logger log(arguments.status.get_status_data());
+		std::cout << log << '\n';
+		return 1;
+	}
+
+	const std::string fp{"./data/settings.conf"};
+	Init init(fp);
+
+	if (init.status.check_status_error())
+	{
+		Logger log(init.status.get_status_data());
+		std::cout << log << '\n';
+		return 2;
+	}
+
+	const auto& settings = init.get_settings();
+
+	for (const auto& [section_name, section_map] : settings)
+	{
+	    std::print("Section {}:\n", section_name);
+
+	    for (const auto& [key, val] : section_map)
+	    {
+	        std::print("  Key: {}, value: {}\n", key, val);
+	    }
+	}
 
     return 0;
 }

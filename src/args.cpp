@@ -1,34 +1,42 @@
-#include "args.h"
+#include "args.hpp"
 
 Args::Args(std::unique_ptr<std::vector<std::string_view>> args):
-	status(), _args(std::move(args))
+	status(), args_(std::move(args))
 {
 	if (!parse_args())
 	{
-		status.update_status(true, "can not parse arguments", Level::ERROR);
+		status.set_status_data(Case::ERROR, std::string("couldn't parsed arguments"));
 	}
 }
 
 bool Args::parse_args()
 {
+	// Adjust to the number of arguments to check
+	std::bitset<4> valid_args;
 	std::size_t index = 1;
 
-	for (const auto& arg: *_args)
+	for (const auto& arg: *args_)
 	{
 		if (arg == "-h" || arg == "--help")
 		{
-			std::cout << "Help asked...\n";
+			valid_args[0] = true;
 			break;
 		}
 
 		if (arg == "-v" || arg == "--version")
 		{
-			std::cout << "0.0.0" << '\n';
+			valid_args[1] = true;
 			break;
 		}
 
-		std::cout << "arg " << index << ": " << arg << '\n';
 		index++;
+		return false;
+	}
+
+	// Final arguments parsing check
+	if (!valid_args.any())
+	{
+		return false;
 	}
 
 	return true;

@@ -1,5 +1,9 @@
-Usage: cppskel [OPTIONS]...
+Usage: app [OPTIONS]...
+
+Positional arguments:
+
+  FILE           A file to open
 
 Options:
-  -h, --help      Display this help message and exit
+  -h, --help     Display this help message and exit
   -v, --version  Display app version and exit

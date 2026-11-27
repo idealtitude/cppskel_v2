@@ -1,12 +1,12 @@
-#ifndef ARGS_H
-#define ARGS_H
+#ifndef ARGS_HPP
+#define ARGS_HPP
 
-#include <iostream>
+#include <bitset>
 #include <memory>
 #include <string_view>
 #include <vector>
 
-#include "status.h"
+#include "status.hpp"
 
 class Args
 {
@@ -15,11 +15,11 @@ class Args
 	Args(std::unique_ptr<std::vector<std::string_view>> args);
 	~Args() = default;
 
-	Status status;
+    Status status;
 
   private:
-	std::unique_ptr<std::vector<std::string_view>> _args;
+    std::unique_ptr<std::vector<std::string_view>> args_;
 	bool parse_args();
 };
 
-#endif // ARGS_H
+#endif // ARGS_HPP
