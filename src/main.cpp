@@ -33,15 +33,20 @@ int main(int argc, char **argv)
 
 	const auto& settings = init.get_settings();
 
-	for (const auto& [section_name, section_map] : settings)
-	{
-	    std::print("Section {}:\n", section_name);
+	std::print(
+		"\nTesting...\nSection \"section_name\", key: \"some_key\", value: {}\n",
+		settings.at("section_name").at("some_key")
+	);
 
-	    for (const auto& [key, val] : section_map)
-	    {
-	        std::print("  Key: {}, value: {}\n", key, val);
-	    }
-	}
+	// for (const auto& [section_name, section_map] : settings)
+	// {
+	//     std::print("Section {}:\n", section_name);
+
+	//     for (const auto& [key, val] : section_map)
+	//     {
+	//         std::print("  Key: {}, value: {}\n", key, val);
+	//     }
+	// }
 
     return 0;
 }

@@ -1,5 +1,55 @@
 #include "args.hpp"
 
+static void print_help()
+{
+	File help_file("./data/help.txt", Mode::READ);
+	if (help_file.status.check_status_error())
+	{
+		Logger log(help_file.status.get_status_data());
+		std::cout << log << '\n';
+
+		return;
+	}
+
+	auto help_content = help_file.read();
+
+	if (!help_content)
+	{
+		std::cerr << "help file is empty\n";
+		return;
+	}
+
+	for (const auto& line: *help_content)
+	{
+		std::cout << line << '\n';
+	}
+}
+
+static void print_version()
+{
+	File version_file("./VERSION", Mode::READ);
+	if (version_file.status.check_status_error())
+	{
+		Logger log(version_file.status.get_status_data());
+		std::cout << log << '\n';
+
+		return;
+	}
+
+	auto version_content = version_file.read();
+
+	if (!version_content)
+	{
+		std::cerr << "VERSION file is empty\n";
+		return;
+	}
+
+	for (const auto& line: *version_content)
+	{
+		std::cout << line << '\n';
+	}
+}
+
 Args::Args(std::unique_ptr<std::vector<std::string_view>> args):
 	status(), args_(std::move(args))
 {
@@ -20,12 +70,14 @@ bool Args::parse_args()
 		if (arg == "-h" || arg == "--help")
 		{
 			valid_args[0] = true;
+			print_help();
 			break;
 		}
 
 		if (arg == "-v" || arg == "--version")
 		{
 			valid_args[1] = true;
+			print_version();
 			break;
 		}
 
