@@ -7,6 +7,7 @@ Logger::Logger(const std::tuple<Case, std::string>& log):
 std::string Logger::format_log() const
 {
 	std::stringstream output{};
+	
 
     switch (std::get<0>(log))
 	{
