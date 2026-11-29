@@ -73,10 +73,18 @@ bool Args::parse_args()
 {
 	// Adjust to the number of arguments to check
 	std::bitset<4> valid_args;
-	std::size_t index = 1;
+	std::size_t index = 0;
+	bool skip_arg = false;
+	auto arguments = *args_;
 
-	for (const auto& arg: *args_)
+	for (const auto& arg: arguments)
 	{
+		if (skip_arg)
+		{
+			skip_arg = false;
+			continue;
+		}
+
 		if (arg == "-h" || arg == "--help")
 		{
 			valid_args[0] = true;
@@ -91,7 +99,16 @@ bool Args::parse_args()
 			break;
 		}
 
-		index++;
+		// Example of argument with value
+		if (arg == "-f" || arg == "--file")
+		{
+			auto next_arg = arguments[index + 1];
+			cout << "next_args: " << next_arg << '\n';
+			skip_arg = true;
+			index++;
+			continue;
+		}
+
 		return false;
 	}
 
