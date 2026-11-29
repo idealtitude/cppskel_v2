@@ -5,9 +5,13 @@
 #include "file.hpp"
 #include "logger.hpp"
 
+using std::cerr;
+using std::cout;
+
 static void print_help()
 {
 	File help_file("./data/help.txt", Mode::READ);
+
 	if (help_file.status.check_status_error())
 	{
 		Logger log(help_file.status.get_status_data());
@@ -20,11 +24,11 @@ static void print_help()
 
 	if (!help_content)
 	{
-		std::cerr << "help file is empty\n";
+		cerr << "help file is empty\n";
 		return;
 	}
 
-	for (const auto& line: *help_content)
+	for (const auto &line : *help_content)
 	{
 		std::cout << line << '\n';
 	}
@@ -33,12 +37,13 @@ static void print_help()
 static void print_version()
 {
 	File version_file("./VERSION", Mode::READ);
+
 	if (version_file.status.check_status_error())
 	{
 		Logger log(version_file.status.get_status_data());
-		std::cout << log << '\n';
+        cout << log << '\n';
 
-		return;
+        return;
 	}
 
 	auto version_content = version_file.read();

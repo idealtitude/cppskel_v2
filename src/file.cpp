@@ -105,7 +105,7 @@ void File::easy_print()
 
 	if (!content)
 	{
-		std::cerr << "help file is empty\n";
+		std::cerr << "file is empty\n";
 		return;
 	}
 
