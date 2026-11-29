@@ -17,7 +17,7 @@ int main(int argc, char **argv)
 	if (arguments.status.check_status_error())
 	{
 		Logger log(arguments.status.get_status_data());
-		std::cout << log << '\n';
+		std::cerr << log << '\n';
 		return 1;
 	}
 
@@ -27,7 +27,7 @@ int main(int argc, char **argv)
 	if (init.status.check_status_error())
 	{
 		Logger log(init.status.get_status_data());
-		std::cout << log << '\n';
+		std::cerr << log << '\n';
 		return 2;
 	}
 
@@ -38,6 +38,7 @@ int main(int argc, char **argv)
 		settings.at("section_name").at("some_key")
 	);
 
+	// Important! Remember how to handle nested unordered_maps
 	// for (const auto& [section_name, section_map] : settings)
 	// {
 	//     std::print("Section {}:\n", section_name);

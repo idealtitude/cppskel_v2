@@ -1,18 +1,17 @@
 #ifndef FILE_HPP
 #define FILE_HPP
 
+#include <cstdint>
 #include <filesystem>
-#include <fstream>
 #include <memory>
 #include <string>
-#include <sstream>
 #include <vector>
 
 #include "status.hpp"
 
 namespace fs = std::filesystem;
 
-enum class Mode
+enum class Mode: std::uint8_t
 {
     READ,
     WRITE
@@ -28,6 +27,7 @@ class File
     Status status;
     std::unique_ptr<std::vector<std::string>> read();
     bool write(const std::vector<std::string>& content);
+    void easy_print();
 
   private:
     Mode mode;

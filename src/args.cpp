@@ -1,4 +1,9 @@
+#include <bitset>
+#include <iostream>
+
 #include "args.hpp"
+#include "file.hpp"
+#include "logger.hpp"
 
 static void print_help()
 {

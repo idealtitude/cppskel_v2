@@ -1,3 +1,7 @@
+#include <fstream>
+#include <iostream>
+//#include <sstream>
+
 #include "file.hpp"
 
 File::File(const std::string& fp, Mode mode):
@@ -93,4 +97,20 @@ bool File::write(const std::vector<std::string>& content)
 
     file.close();
     return true;
+}
+
+void File::easy_print()
+{
+	auto content = read();
+
+	if (!content)
+	{
+		std::cerr << "help file is empty\n";
+		return;
+	}
+
+	for (const auto& line: *content)
+	{
+		std::cout << line << '\n';
+	}
 }
