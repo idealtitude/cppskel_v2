@@ -2,8 +2,6 @@
 #define LOGGER_HPP
 
 #include <iostream>
-#include <memory>
-#include <sstream>
 #include <string>
 #include <tuple>
 

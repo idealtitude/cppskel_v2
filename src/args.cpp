@@ -8,6 +8,9 @@
 using std::cerr;
 using std::cout;
 
+typedef std::size_t index_t;
+typedef std::size_t position_t;
+
 static void print_help()
 {
 	File help_file("./data/help.txt", Mode::READ);
@@ -15,7 +18,7 @@ static void print_help()
 	if (help_file.status.check_status_error())
 	{
 		Logger log(help_file.status.get_status_data());
-		std::cout << log << '\n';
+		cerr << log << '\n';
 
 		return;
 	}
@@ -41,7 +44,7 @@ static void print_version()
 	if (version_file.status.check_status_error())
 	{
 		Logger log(version_file.status.get_status_data());
-        cout << log << '\n';
+        cerr << log << '\n';
 
         return;
 	}
@@ -56,12 +59,12 @@ static void print_version()
 
 	for (const auto& line: *version_content)
 	{
-		std::cout << line << '\n';
+		cout << line << '\n';
 	}
 }
 
 Args::Args(std::unique_ptr<std::vector<std::string_view>> args):
-	status(), args_(std::move(args))
+	status(), action(), args_(std::move(args))
 {
 	if (!parse_args())
 	{
@@ -72,10 +75,17 @@ Args::Args(std::unique_ptr<std::vector<std::string_view>> args):
 bool Args::parse_args()
 {
 	// Adjust to the number of arguments to check
-	std::bitset<4> valid_args;
-	std::size_t index = 0;
+	std::bitset<4> valid_args{0x0};
+	index_t index = 0;
 	bool skip_arg = false;
 	auto arguments = *args_;
+
+	auto chek_arg_pos = [&](std::size_t sz) -> bool {
+		if (sz >= arguments.size()) {
+			return true;
+		}
+		return false;
+	};
 
 	for (const auto& arg: arguments)
 	{
@@ -87,14 +97,14 @@ bool Args::parse_args()
 
 		if (arg == "-h" || arg == "--help")
 		{
-			valid_args[0] = true;
+			valid_args.set(position_t(0), true);
 			print_help();
 			break;
 		}
 
 		if (arg == "-v" || arg == "--version")
 		{
-			valid_args[1] = true;
+			valid_args.set(position_t(1), true);
 			print_version();
 			break;
 		}
@@ -102,8 +112,13 @@ bool Args::parse_args()
 		// Example of argument with value
 		if (arg == "-f" || arg == "--file")
 		{
-			auto next_arg = arguments[index + 1];
-			cout << "next_args: " << next_arg << '\n';
+			if (chek_arg_pos(index)) {
+				// Error, end of vector
+				break;
+			}
+
+			valid_args.set(position_t(2), true);
+			action["file"] = arguments[index + 1];
 			skip_arg = true;
 			index++;
 			continue;

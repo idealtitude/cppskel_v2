@@ -1,4 +1,10 @@
+#include <iostream>
+#include <memory>
+#include <regex>
+
+#include "file.hpp"
 #include "init.hpp"
+#include "logger.hpp"
 
 using namespace std::literals::string_literals;
 

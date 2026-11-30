@@ -1,15 +1,11 @@
 #ifndef INIT_HPP
 #define INIT_HPP
 
-#include <iostream>
-#include <memory>
-#include <regex>
+
 #include <string>
-#include <vector>
 #include <unordered_map>
 
-#include "file.hpp"
-#include "logger.hpp"
+
 #include "status.hpp"
 
 using Settings = std::unordered_map<std::string, std::unordered_map<std::string, std::string>>;

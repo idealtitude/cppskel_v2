@@ -1,7 +1,6 @@
 #ifndef STATUS_HPP
 #define STATUS_HPP
 
-#include <memory>
 #include <tuple>
 #include <string>
 
