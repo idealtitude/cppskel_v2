@@ -37,7 +37,7 @@ int main(int argc, char **argv)
 		return 2;
 	}
 
-	// cf tmp/nested_unordered_maps_iteration.md
+	// Cf tmp/nested_unordered_maps_iteration.md
 	const auto &settings = init.get_settings();
 
 	std::println(
@@ -45,10 +45,10 @@ int main(int argc, char **argv)
 		settings.at("section_name").at("some_key")
 	);
 
-	if (arguments.action.contains("file"))
+	if (arguments.action.contains("input"))
 	{
 		std::println(
-			"argument action file has value: {}",
+			"\nTesting...\nArgument input set action with value: {}",
 			arguments.action["file"]
 		);
 	}

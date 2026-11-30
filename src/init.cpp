@@ -46,7 +46,7 @@ bool Init::parse_settings()
     for (const auto& line: *content)
     {
         // Check comments and empty lines
-        if (line.starts_with("#") || line.length() <= 1)
+        if (line.starts_with('#') || line.length() <= 1)
         {
             continue;
         }

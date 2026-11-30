@@ -109,28 +109,38 @@ bool Args::parse_args()
 			break;
 		}
 
-		// Example of argument with value
-		if (arg == "-f" || arg == "--file")
+		// Check first positional arguments, if any starts with index 0
+		if (index == 0) // Means we haven't found optional flags
+		{
+			action["first"] = arg;
+			valid_args.set(position_t(2), true);
+			index++;
+			continue;
+		}
+		// if (index == 1) for next positional argument, if any
+
+		// Then check optional arguments; exemple:
+		if (arg == "-i" || arg == "--input")
 		{
 			if (chek_arg_pos(index)) {
 				// Error, end of vector
 				break;
 			}
 
-			valid_args.set(position_t(2), true);
-			action["file"] = arguments[index + 1];
+			// Adjust valid_args at intialisation for more tests
+			valid_args.set(position_t(3), true);
+			action["input"] = arguments[index + 1];
 			skip_arg = true;
 			index++;
 			continue;
 		}
 
-		return false;
-	}
-
-	// Final arguments parsing check
-	if (!valid_args.any())
-	{
-		return false;
+		// Continue and Exhaust all options, then:
+		// Final arguments parsing check
+		if (!valid_args.any())
+		{
+			return false;
+		}
 	}
 
 	return true;
