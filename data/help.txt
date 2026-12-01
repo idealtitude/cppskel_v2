@@ -1,9 +1,10 @@
-Usage: app [OPTIONS]...
+Usage: app [FIRST] [OPTIONS]...
 
 Positional arguments:
 
-  FILE           A file to open
+  FIRST          Something to parse for testing purpose
 
 Options:
+  -i, --input    A flag with value, for testing purpose
   -h, --help     Display this help message and exit
   -v, --version  Display app version and exit

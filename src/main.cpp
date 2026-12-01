@@ -10,6 +10,7 @@
 #include "status.hpp"
 
 using std::cerr;
+using std::cout;
 
 int main(int argc, char **argv)
 {
@@ -23,6 +24,7 @@ int main(int argc, char **argv)
 	{
 		Logger log(arguments.status.get_status_data());
 		cerr << log << '\n';
+		cout << "Do: " << argv[0] << " -h to display the help\n";
 		return EXIT_FAILURE;
 	}
 
@@ -45,11 +47,19 @@ int main(int argc, char **argv)
 		settings.at("section_name").at("some_key")
 	);
 
+	if (arguments.action.contains("first"))
+	{
+		std::println(
+			"\nTesting...\nArgument first set action with value: {}",
+			arguments.action["first"]
+		);
+	}
+
 	if (arguments.action.contains("input"))
 	{
 		std::println(
 			"\nTesting...\nArgument input set action with value: {}",
-			arguments.action["file"]
+			arguments.action["input"]
 		);
 	}
 

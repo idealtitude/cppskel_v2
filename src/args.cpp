@@ -8,9 +8,6 @@
 using std::cerr;
 using std::cout;
 
-typedef std::size_t index_t;
-typedef std::size_t position_t;
-
 static void print_help()
 {
 	File help_file("./data/help.txt", Mode::READ);
@@ -76,71 +73,73 @@ bool Args::parse_args()
 {
 	// Adjust to the number of arguments to check
 	std::bitset<4> valid_args{0x0};
-	index_t index = 0;
+	std::size_t arg_pos = 0;
 	bool skip_arg = false;
 	auto arguments = *args_;
 
-	auto chek_arg_pos = [&](std::size_t sz) -> bool {
-		if (sz >= arguments.size()) {
-			return true;
-		}
-		return false;
-	};
+	auto out_of_bounds = [&](std::size_t next_idx) -> bool
+	{
+        return next_idx >= arguments.size();
+    };
 
 	for (const auto& arg: arguments)
 	{
 		if (skip_arg)
 		{
 			skip_arg = false;
+			arg_pos++;
+			continue;
+		}
+
+		// Check first positional arguments starts with arg_pos 0
+		// Remove if no positional argument(s) specified
+		// Repeat for any additional positional argumenent wiith arg_pos = N + 1
+		if (arg_pos == 0 && !arg.starts_with('-'))
+		{
+			valid_args.set(0, true);
+			action["first"] = arg;
+			arg_pos++;
+			continue;
+		}
+		// if (arg_pos == 1) for next positional argument, if any
+
+		// Then check optional arguments; exemple:
+		// If no positional ragument(s) are required, remove `&& arg_pos ...`
+		if (arg_pos > 0 && (arg == "-i" || arg == "--input"))
+		{
+			if (out_of_bounds(arg_pos)) {
+				// Error, end of vector
+				break;
+			}
+
+			// Adjust valid_args at intialisation for more tests
+			valid_args.set(1, true);
+			action["input"] = arguments[arg_pos + 1];
+			skip_arg = true;
+			arg_pos++;
 			continue;
 		}
 
 		if (arg == "-h" || arg == "--help")
 		{
-			valid_args.set(position_t(0), true);
+			valid_args.set(2, true);
 			print_help();
 			break;
 		}
 
 		if (arg == "-v" || arg == "--version")
 		{
-			valid_args.set(position_t(1), true);
+			valid_args.set(3, true);
 			print_version();
 			break;
 		}
 
-		// Check first positional arguments, if any starts with index 0
-		if (index == 0) // Means we haven't found optional flags
-		{
-			action["first"] = arg;
-			valid_args.set(position_t(2), true);
-			index++;
-			continue;
-		}
-		// if (index == 1) for next positional argument, if any
+		arg_pos++;
+	}
 
-		// Then check optional arguments; exemple:
-		if (arg == "-i" || arg == "--input")
-		{
-			if (chek_arg_pos(index)) {
-				// Error, end of vector
-				break;
-			}
-
-			// Adjust valid_args at intialisation for more tests
-			valid_args.set(position_t(3), true);
-			action["input"] = arguments[index + 1];
-			skip_arg = true;
-			index++;
-			continue;
-		}
-
-		// Continue and Exhaust all options, then:
-		// Final arguments parsing check
-		if (!valid_args.any())
-		{
-			return false;
-		}
+	if (valid_args.none())
+	{
+		return false;
 	}
 
 	return true;
