@@ -59,7 +59,7 @@ int main(int argc, char **argv)
         std::println(
             "\nTesting...\nArgument input set action with value: {}",
             arguments.action["input"]
-    );
+        );
     }
 
   return EXIT_SUCCESS;
