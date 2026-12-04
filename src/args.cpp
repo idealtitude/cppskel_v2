@@ -81,7 +81,7 @@ bool Args::parse_args()
     auto arguments = *args_;
 
     auto out_of_bounds = [&](std::size_t next_idx) -> bool {
-        return next_idx >= arguments.size();
+        return next_idx >= (arguments.size() - 1);
     };
 
     for (const auto &arg : arguments)
@@ -111,7 +111,8 @@ bool Args::parse_args()
         {
             if (out_of_bounds(arg_pos))
             {
-                // Error, end of vector
+                // Error, end of vector; reset valid_args, so that the method rturn false
+                valid_args.reset();
                 break;
             }
 

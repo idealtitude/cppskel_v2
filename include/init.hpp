@@ -14,7 +14,7 @@ class Init
 {
   public:
     Init() = delete;
-    Init(const std::string& fp);
+    Init(std::string fp);
     ~Init() = default;
 
     Status status;

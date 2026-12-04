@@ -1,6 +1,7 @@
 #include <iostream>
 #include <memory>
 #include <regex>
+#include <utility>
 
 #include "file.hpp"
 #include "init.hpp"
@@ -8,8 +9,8 @@
 
 using namespace std::literals::string_literals;
 
-Init::Init(const std::string& fp):
-    settings_path(fp), settings()
+Init::Init(std::string fp):
+    settings_path(std::move(fp)), settings()
 {
     if (parse_settings())
     {
