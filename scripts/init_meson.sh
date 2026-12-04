@@ -11,15 +11,16 @@ $app_name set up meson...
 
 Options:
   c, -c, --compile    Execute compilation after setup
+  r, -r, --reset      Reset buildir
   v, -v, --version    Print app version and exit
   h, -h, --help       Print this help message and exit"
-
-CXX=clang++ meson setup builddir
-ln -s builddir/compile_commands.json compile_commands.json
 
 if [[ "$#" -eq 1 ]]; then
 	if [[ "$1" == "c" || "$1" == "-c" || "$1" == "--compile" ]]; then
 		comp=1
+	elif [[ "$1" == "r" || "$1" == "-r" || "$1" == "--reset" ]]; then
+		CXX=clang++ meson setup --reconfigure builddir
+		exit 0
 	elif [[ "$1" == "h" || "$1" == "-h" || "$1" == "--help" ]]; then
 		printf "%s\h" "$app_help"
 		exit 0
@@ -28,6 +29,9 @@ if [[ "$#" -eq 1 ]]; then
 		exit 0
 	fi
 fi
+
+CXX=clang++ meson setup builddir
+ln -s builddir/compile_commands.json compile_commands.json
 
 if [[ "$comp" -eq 1 ]]; then
 	meson compile -C builddir

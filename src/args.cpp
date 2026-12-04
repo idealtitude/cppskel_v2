@@ -111,7 +111,7 @@ bool Args::parse_args()
         {
             if (out_of_bounds(arg_pos))
             {
-                // Error, end of vector; reset valid_args, so that the method rturn false
+                // Error, end of vector; reset valid_args, so that the method return false
                 valid_args.reset();
                 break;
             }
@@ -127,6 +127,7 @@ bool Args::parse_args()
         if (arg == "-h" || arg == "--help")
         {
             valid_args.set(2, true);
+            action["noop"] = "help";
             print_help();
             break;
         }
@@ -134,6 +135,7 @@ bool Args::parse_args()
         if (arg == "-v" || arg == "--version")
         {
             valid_args.set(3, true);
+            action["noop"] = "version";
             print_version();
             break;
         }

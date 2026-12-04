@@ -89,10 +89,21 @@ int main(int argc, char **argv)
     }
 
     // Temporary checks
+    if (action.contains("noop"))
+    {
+        std::println(
+            "\nTesting...\nArgument noop: {}",
+            action["noop"]
+        );
+
+        return EXIT_SUCCESS;
+    }
+
     std::println(
         "Testing...\nSection \"section_name\", key: \"some_key\", value: {}",
         settings.at("section_name").at("some_key")
     );
+
     if (action.contains("first"))
     {
         std::println(
