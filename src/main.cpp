@@ -4,6 +4,7 @@
 #include <iostream>
 #include <memory>
 #include <print>
+#include <string>
 #include <string_view>
 #include <thread>
 #include <unordered_map>
@@ -87,11 +88,11 @@ int main(int argc, char **argv)
     	return 2;
     }
 
+    // Temporary checks
     std::println(
         "Testing...\nSection \"section_name\", key: \"some_key\", value: {}",
         settings.at("section_name").at("some_key")
     );
-
     if (action.contains("first"))
     {
         std::println(
@@ -99,7 +100,6 @@ int main(int argc, char **argv)
             action["first"]
         );
     }
-
     if (action.contains("input"))
     {
         std::println(
@@ -108,5 +108,5 @@ int main(int argc, char **argv)
         );
     }
 
-  return EXIT_SUCCESS;
+    return EXIT_SUCCESS;
 }
